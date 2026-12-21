@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو پادکست | Podcast Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="langScreen" class="login-overlay hidden">
+    <div class="login-card">
+      <div class="login-logo">🎙️</div>
+      <h1>استودیو پادکست</h1>
+      <p class="login-sub">زبان برنامه را انتخاب کنید • Choose Language</p>
+      <div class="lang-choice-grid">
+        <button id="pickFaBtn" class="btn-primary full">فارسی</button>
+        <button id="pickEnBtn" class="btn-secondary full">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginScreen" class="login-overlay hidden">
+    <div class="login-card">
+      <div class="login-top-bar">
+        <button id="langToggleLogin" type="button" class="lang-pill">English</button>
+      </div>
+      <div class="login-logo">🎙️</div>
+      <h1 data-i18n="appName"></h1>
+      <p class="login-sub" data-i18n="membersSub"></p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="phoneInput" data-i18n="phoneLabel"></label>
+          <input id="phoneInput" type="tel" dir="ltr" autocomplete="tel" required data-i18n-placeholder="phonePlaceholder" />
+        </div>
+        <div class="field">
+          <label for="passInput" data-i18n="passLabel"></label>
+          <input id="passInput" type="password" dir="ltr" autocomplete="current-password" required data-i18n-placeholder="passPlaceholder" />
+        </div>
+        <div id="loginError" class="error-msg"></div>
+        <button type="submit" class="btn-primary full" data-i18n="signIn"></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="me-info">
+          <div id="meAvatar" class="avatar"></div>
+          <div>
+            <div id="meName" class="me-name"></div>
+            <div id="connStatus" class="status-pill"></div>
+          </div>
+        </div>
+        <div class="header-mini-btns">
+          <button id="langToggleApp" class="lang-pill dark" title="Language">EN</button>
+          <button id="logoutBtn" class="icon-btn" data-i18n-title="logout">⎋</button>
+        </div>
+      </div>
+
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="members" data-i18n="tabMembers"></button>
+        <button class="tab-btn" data-tab="recordings" data-i18n="tabRecordings"></button>
+      </div>
+
+      <div id="membersTab" class="tab-content active">
+        <div class="channel-item active">
+          <div class="avatar channel-av">🎙️</div>
+          <div class="channel-meta">
+            <div class="channel-title" data-i18n="roomTitle"></div>
+            <div class="channel-sub" id="onlineCount"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="membersSection"></div>
+        <div id="memberList" class="member-list"></div>
+      </div>
+
+      <div id="recordingsTab" class="tab-content">
+        <div class="rec-actions">
+          <label class="btn-secondary full upload-label">
+            <span data-i18n="uploadAudio"></span>
+            <input id="uploadRecInput" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+        <div id="recordingsList" class="recordings-list"></div>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="avatar channel-av">🎙️</div>
+          <div>
+            <div class="header-title" data-i18n="roomTitle"></div>
+            <div class="header-sub" id="headerSub"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="joinCallBtn" class="btn-call" data-i18n="joinCall"></button>
+          <button id="leaveCallBtn" class="btn-danger hidden" data-i18n="leaveCall"></button>
+        </div>
+      </header>
+
+      <div id="incomingCallBanner" class="incoming-banner hidden">
+        <span id="incomingCallText" data-i18n="callActiveBanner"></span>
+        <button id="acceptCallBtn" class="btn-call small" data-i18n="joinNow"></button>
+      </div>
+
+      <section id="callStage" class="call-stage hidden">
+        <div id="callParticipants" class="call-participants"></div>
+        <div class="call-controls">
+          <button id="muteBtn" class="ctrl-btn"></button>
+          <button id="recToggleBtn" class="ctrl-btn recording">
+            <span data-i18n="recordingLabel"></span> <span id="recTimer">00:00</span>
+          </button>
+          <button id="saveSnapshotBtn" class="ctrl-btn" data-i18n="saveRestartRec"></button>
+        </div>
+      </section>
+
+      <section id="chatMessages" class="chat-messages"></section>
+
+      <footer class="chat-input-bar">
+        <label class="icon-btn attach-btn" data-i18n-title="sendAudioTitle">
+          📎
+          <input id="chatFileInput" type="file" accept="audio/*" hidden />
+        </label>
+        <input id="msgInput" type="text" dir="auto" autocomplete="off" data-i18n-placeholder="msgPlaceholder" />
+        <button id="sendBtn" class="send-btn">➤</button>
+      </footer>
+    </main>
+  </div>
+
+  <div id="audioContainer" class="hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
